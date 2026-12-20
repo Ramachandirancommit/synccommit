@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/layout/Header.jsx';
 import Footer from './components/layout/Footer.jsx';
+import LandingPage from './pages/LandingPage.jsx';
 import { AboutPage, AchievementsPage, CareersPage, ContactPage, EcosystemPage, EventsPage, HomePage, JobDetailsPage, NotFoundPage, PrivacyPage, ProjectDetailsPage, ProjectsPage, ServicesPage, TeamPage, TermsPage, UpcomingProjectsPage, VisionMissionPage } from './pages/Pages.jsx';
 
 const pageTitles = {
@@ -38,7 +39,7 @@ export default function App() {
       <Header />
       <main id="main">
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<LandingPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/projects" element={<ProjectsPage />} />

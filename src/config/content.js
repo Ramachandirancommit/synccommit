@@ -1,7 +1,7 @@
 export const companyContact = {
-  email: 'synccommit@gmail.com',
-  phone: '8072622454',
-  phoneHref: 'tel:+918072622454',
+  email: 'helpdesk@synccommit.com',
+  phone: '9344299175',
+  phoneHref: 'tel:+919344299175',
 };
 
 export const navigation = [

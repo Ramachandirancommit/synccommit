@@ -68,3 +68,17 @@ body{color:var(--ink);background:var(--paper)}
 
 .career-contact{display:flex;flex-direction:column;gap:18px;margin-top:32px;padding:24px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.05);color:#fff}.career-contact a{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:#fff;font-size:16px;overflow-wrap:anywhere}.career-contact svg{flex-shrink:0}.career-contact a:hover{text-decoration:underline}
 .header-brand-logo{width:40px;height:40px;object-fit:contain;transform:none;border-radius:0}
+
+/* Navigation accents echo the cyan-to-purple SyncCommit logo. */
+.site-header .nav-link,.site-header .nav-dropdown>summary{position:relative;isolation:isolate;transition:color .2s ease}
+.site-header .nav-link::before,.site-header .nav-dropdown>summary::before{content:'';position:absolute;inset:-10px -12px;border-radius:10px;background:linear-gradient(110deg,#83e4f633,#8385ff26,#e27bea33);box-shadow:0 4px 16px #7355cb12;opacity:0;transition:opacity .2s ease;z-index:-1;pointer-events:none}
+.site-header .nav-link:hover,.site-header .nav-link:focus-visible,.site-header .nav-link.active,.site-header .nav-dropdown>summary:hover,.site-header .nav-dropdown>summary:focus-visible,.site-header .nav-dropdown.active>summary,.site-header .nav-dropdown[open]>summary{color:#6333bd}
+.site-header .nav-link:hover::before,.site-header .nav-link:focus-visible::before,.site-header .nav-link.active::before,.site-header .nav-dropdown>summary:hover::before,.site-header .nav-dropdown>summary:focus-visible::before,.site-header .nav-dropdown.active>summary::before,.site-header .nav-dropdown[open]>summary::before{opacity:1}
+.site-header .nav-link::after,.site-header .nav-dropdown>summary::after{content:'';position:absolute;height:3px;left:0;right:0;bottom:-16px;border-radius:4px;background:linear-gradient(90deg,#54d9ee,#6857f5,#dc64df);transform:scaleX(0);transition:transform .2s ease}
+.site-header .nav-link:hover::after,.site-header .nav-link:focus-visible::after,.site-header .nav-link.active::after,.site-header .nav-dropdown>summary:hover::after,.site-header .nav-dropdown>summary:focus-visible::after,.site-header .nav-dropdown.active>summary::after,.site-header .nav-dropdown[open]>summary::after{transform:scaleX(1)}
+.site-header .nav-dropdown-link:hover,.site-header .nav-dropdown-link:focus-visible,.site-header .nav-dropdown-link.active{background:linear-gradient(110deg,#e5faff,#eeeaff,#f8e6fa);color:#6033b7}
+.site-header .desktop-cta,.site-header .mobile-cta{background:linear-gradient(110deg,#2055b7,#6535b3);border-color:transparent;color:white;box-shadow:0 5px 16px #6450bf26}
+.site-header .desktop-cta:hover,.site-header .mobile-cta:hover{background:linear-gradient(110deg,#087da8,#6643cf,#a13db5);box-shadow:0 6px 22px #7053cf40}
+.site-header a:focus-visible,.site-header summary:focus-visible{outline-color:#9360e8}
+@media(max-width:760px){.site-header .nav-link::before,.site-header .nav-dropdown>summary::before{inset:2px -8px}.site-header .nav-link::after,.site-header .nav-dropdown>summary::after{display:none}}
+@media(prefers-reduced-motion:reduce){.site-header .nav-link,.site-header .nav-dropdown>summary,.site-header .nav-link::before,.site-header .nav-link::after,.site-header .nav-dropdown>summary::before,.site-header .nav-dropdown>summary::after{transition:none}}

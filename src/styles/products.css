@@ -1,0 +1,14 @@
+.product-showcase{background:#f0f5ff;padding:26px 0 18px;color:#10234b}
+.product-showcase-heading{max-width:1440px;margin:auto;padding:0 28px 22px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.product-showcase-heading h1{font-size:clamp(20px,2.2vw,32px);letter-spacing:-.04em;margin:0;flex:1}
+.product-showcase-heading>a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.product-banner{max-width:1774px;margin:auto;aspect-ratio:2/1;overflow:hidden;background:#e4edff}
+.product-banner img{display:block;width:100%;height:100%;object-fit:contain;animation:product-reveal .4s ease}
+.product-toolbar{max-width:1440px;margin:20px auto 8px;padding:0 28px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.product-caption{display:grid;gap:4px}.product-caption strong{font-size:18px}.product-caption>span{font-size:13px;color:#4b5c7b}
+.product-arrows{display:flex;align-items:center;gap:12px;flex-shrink:0}.product-arrows button{border:1px solid #ccdaef;background:white;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:#173a91}.product-arrows>span{font-size:12px;font-variant-numeric:tabular-nums}
+.product-selectors{display:flex;justify-content:center;flex-wrap:wrap;max-width:560px;margin:auto}.product-selectors button{width:32px;height:38px;display:grid;place-items:center;border:0;background:transparent;cursor:pointer;padding:0}.product-selectors button span{width:9px;height:9px;border-radius:50%;background:#b4c5e4;transition:background .2s,transform .2s}.product-selectors button[aria-pressed=true] span{background:#2159e8;transform:scale(1.35)}
+.product-showcase button:focus-visible{outline:3px solid #1664ed;outline-offset:2px}.product-arrows button:disabled{opacity:.5;cursor:default}
+@keyframes product-reveal{from{opacity:.5}to{opacity:1}}
+@media(max-width:640px){.product-showcase-heading{gap:10px;padding:0 18px 18px}.product-showcase-heading .eyebrow{width:100%}.product-showcase-heading>a{font-size:12px}.product-toolbar{padding:0 18px;flex-direction:column;align-items:flex-start;gap:14px}.product-caption>span{line-height:1.6}.product-arrows{align-self:center}.product-selectors{max-width:340px}.product-selectors button{width:36px;height:40px}}
+@media(prefers-reduced-motion:reduce){.product-banner img{animation:none}.product-selectors button span{transition:none}}

@@ -3,6 +3,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Bot, BriefcaseBusiness,
 import { Link, useParams } from 'react-router-dom';
 import { achievements, appStoreLinks, companyContact, events, homeSlides, images, jobOpenings, projects, teamProfiles, technologyEcosystem, upcomingProjects } from '../config/content.js';
 import HomeCarousel from '../components/sections/HomeCarousel.jsx';
+import ProductCarousel from '../components/sections/ProductCarousel.jsx';
 import Breadcrumbs from '../components/ui/Breadcrumbs.jsx';
 import EmptyState from '../components/ui/EmptyState.jsx';
 import PhotoSlot from '../components/ui/PhotoSlot.jsx';
@@ -62,6 +63,7 @@ export function HomePage() {
     { tag: 'Experience design', title: 'Turn every touchpoint into trust.', copy: 'Clear, human experiences across screens and services.', theme: 'visual-lilac', icon: <Sparkles /> },
   ];
   return <>
+    <ProductCarousel />
     <section className="home-hero container"><div className="home-copy"><Eyebrow>Technology with intention</Eyebrow><h1>Make progress<br /> <span>matter.</span></h1><p>We partner with ambitious teams to turn big ideas into useful digital products, intelligent systems, and better ways forward to growth</p><div className="hero-actions"><Link className="button button-dark" to="/contact">Let's build what's next <ArrowUpRight size={16} /></Link><Link className="button button-quiet" to="/services">See what we do <ArrowRight size={16} /></Link></div><div className="hero-note"><span className="avatar-stack"><i>S</i><i>C</i><i>+</i></span><span>Thoughtful people. Useful technology.<br /><strong>Progress, made together.</strong></span></div></div>
       <div className="hero-art" aria-label="Abstract illustration of connected ideas"><div className="art-grid" /><div className="art-orbit orbit-a" /><div className="art-orbit orbit-b" /><div className="art-disc"><span className="disc-shape shape-a" /><span className="disc-shape shape-b" /><span className="disc-shape shape-c" /><span className="disc-center">SC<span>+</span></span></div><div className="floating-card card-one"><span className="mini-icon mint"><Layers3 size={16} /></span><span><b>Think clearly</b><small>Start with the why</small></span><ArrowUpRight size={14} /></div><div className="floating-card card-two"><span className="pulse-dot" /><span><b>Build together</b><small>Make it matter</small></span></div><span className="art-caption">Good things happen<br />when ideas connect.</span></div>
       <a className="scroll-cue" href="#intro"><ArrowDown size={15} /> Scroll to explore</a>

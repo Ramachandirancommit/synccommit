@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { productSlides } from '../../config/products.js';
 import '../../styles/products.css';
 
@@ -49,7 +48,7 @@ export default function ProductCarousel() {
   }, [index]);
 
   return <section className="product-showcase" aria-label="SyncCommit products" aria-roledescription="carousel">
-    <div className="product-showcase-heading"><span className="eyebrow"><span className="eyebrow-dot" />Our products</span><h1>One vision. A world of possibilities.</h1><Link to="/contact">Explore with our team <ArrowRight size={16} /></Link></div>
+    <div className="product-showcase-heading"><p><strong>Products owned by SyncCommit.</strong> One vision for innovation and progress worldwide.</p></div>
     <div ref={bannerRef} className="product-banner" role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${productSlides.length}: ${slide.title}`}>
       <img key={slide.src} src={slide.src} alt={slide.alt} width="1774" height="887" fetchPriority={index === 0 ? 'high' : 'auto'} />
     </div>

@@ -139,8 +139,11 @@ export const appStoreLinks = { googlePlay: null, appleAppStore: null };
 
 // No confirmed company events or published dates have been supplied yet.
 export const events = [];
-// No verified awards, metrics, certifications, or milestones have been supplied yet.
-export const achievements = [];
+// Company incorporation date supplied by SyncCommit; no award claims are implied.
+export const achievements = [
+  { id: 'incorporation', date: '17 December 2026', title: 'SyncCommit incorporated', description: 'SyncCommit Technologies Private Limited incorporated with a focus on web, mobile, AI, and robotics development.' },
+  { id: 'product-showcase', date: 'Company website', title: 'Product showcase online', description: 'The company website introduces 16 product banners across business operations, communication, learning, health, and professional connections.' },
+];
 // No confirmed or publicly announced upcoming projects have been supplied yet.
 export const upcomingProjects = [];
 // No employee profile details or approved team photographs have been supplied yet.

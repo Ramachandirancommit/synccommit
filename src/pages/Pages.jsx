@@ -26,7 +26,15 @@ const ecosystemIcons = { cloud: <Cloud />, code: <Code2 />, ai: <Bot />, play: <
 
 function Eyebrow({ children, light = false }) { return <span className={`eyebrow${light ? ' eyebrow-light' : ''}`}><span className="eyebrow-dot" />{children}</span>; }
 function PageHero({ eyebrow, title, accent, text, children, image }) {
-  return <section className={`page-hero container${image ? ' has-page-photo' : ''}`}><div className="page-hero-copy"><Eyebrow>{eyebrow}</Eyebrow><h1>{title} <span>{accent}</span></h1><p>{text}</p>{children}</div>{image && <PhotoSlot className="page-hero-photo" src={image.src} alt={image.alt} label="Sample illustration" />}<div className="hero-orb" aria-hidden="true"><div className="orb-core" /><span className="orb-ring orb-ring-one" /><span className="orb-ring orb-ring-two" /><span className="orb-label">ideas in motion</span></div></section>;
+  return <section className="page-hero container"><div className="page-hero-copy"><Eyebrow>{eyebrow}</Eyebrow><h1>{title} <span>{accent}</span></h1><p>{text}</p>{children}</div><div className="interior-brand-panel"><img src="/images/sample/synccommitlogo.png" alt="SyncCommit logo" width="130" height="130" /><h2>{eyebrow}</h2><p>One vision. Useful progress.</p><div className="interior-brand-tags"><span>Web</span><span>Mobile</span><span>AI</span><span>Robotics</span></div></div></section>;
+}
+function TechnologyDirections() {
+  return <section className="section-pad interior-technology"><div className="container"><SectionIntro eyebrow="Connected capabilities" title="From intelligent ideas" accent="to business progress." text="Our development direction connects the products and technologies introduced on our Home and About pages." /><div className="service-grid">{[
+    [Bot, 'AI & multi-agent systems', 'Plan specialist agents, knowledge assistants, and business workflows with human review and clear permissions.'],
+    [Layers3, 'Data & business intelligence', 'Explore data pipelines, Databricks workloads, and Power BI reporting around the information your business needs.'],
+    [Cloud, 'Cloud & application delivery', 'Consider Cloudflare and AWS infrastructure alongside React interfaces, APIs, and mobile product experiences.'],
+    [Workflow, 'Robotics & connected operations', 'Explore how software, devices, and automation can support practical operational requirements.'],
+  ].map(([Icon, title, text]) => <article className="service-card" key={title}><span className="service-icon"><Icon size={24}/></span><h3>{title}</h3><p>{text}</p></article>)}</div><p className="sample-art-note">Technology choices depend on project scope. Provider names do not imply formal partnerships or certifications.</p></div></section>;
 }
 function SectionIntro({ eyebrow, title, accent, text, align = '' }) { return <div className={`section-intro ${align}`}><Eyebrow>{eyebrow}</Eyebrow><h2>{title} <span>{accent}</span></h2>{text && <p>{text}</p>}</div>; }
 function CTA({ title = 'Ready to move your idea forward?', text = 'Tell us what you are working on. We will help you find the right next step.', button = 'Talk with our team' }) {
@@ -103,12 +111,15 @@ export function ServicesPage() {
     { icon: <Code2 />, number: '03', title: 'Software engineering', text: 'Design and build secure, maintainable applications for web, mobile, and the systems in between.' },
     { icon: <Workflow />, number: '04', title: 'AI & automation', text: 'Identify practical opportunities for AI, then build responsible tools and workflows around them.' },
     { icon: <ShieldCheck />, number: '05', title: 'Cloud & platform', text: 'Create a dependable foundation with modern cloud architecture, integrations, and observability.' },
-    { icon: <Layers3 />, number: '06', title: 'Ongoing partnership', text: 'Keep improving after launch with product support, iteration, and a team that knows your context.' },
+    { icon: <Layers3 />, number: '06', title: 'Data & business intelligence', text: 'Plan data pipelines, Databricks workloads, and Power BI reporting that make business information easier to use.' },
+    { icon: <Bot />, number: '07', title: 'Robotics development', text: 'Explore software, device integration, and intelligent automation around your operational requirements.' },
+    { icon: <Users />, number: '08', title: 'Product support & iteration', text: 'Plan ongoing support, useful improvements, and the next stage of your product around an agreed scope.' },
   ];
   return <>
     <PageHero eyebrow="What we do" title="The right work." accent="The right way." text="A flexible team for the moments when you need clarity, capability, or a little more momentum." image={images.pageHeroes.services}><Link className="button button-dark" to="/contact">Find your starting point <ArrowUpRight size={16} /></Link></PageHero>
     <section className="section-pad services-full"><div className="container"><SectionIntro eyebrow="Capabilities" title="A connected set of" accent="ways to help." text="Bring us in for a focused project or keep us close as your needs evolve." /><ServiceGrid items={extra} /></div></section>
     <section className="process-section section-pad"><div className="container"><SectionIntro eyebrow="How we work" title="Clarity at every" accent="step." /><div className="process-grid">{[['Listen', 'Start with your people, your context, and what success looks like.'], ['Shape', 'Bring the opportunity into focus and agree on the right next move.'], ['Make', 'Design, build, and test in the open — together, with care.'], ['Learn', 'Launch, listen, and keep making the experience better.']].map(([title, text], i) => <article className="process-item" key={title}><span className="process-number">0{i + 1}</span><span className="process-line" /><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
+    <TechnologyDirections />
     <CTA title="Not sure where to start?" text="That's a good place to start a conversation. We'll help you find the right next move." button="Let's figure it out" />
   </>;
 }
@@ -151,6 +162,7 @@ export function EcosystemPage() {
     <PageHero eyebrow="Technology ecosystem" title="Better connected." accent="Built for the work." text="People, platforms, and practices work best when they fit the challenge. We think about the whole technology ecosystem, not one tool in isolation." image={images.pageHeroes.ecosystem}><Link className="button button-dark" to="/contact">Discuss your ecosystem <ArrowUpRight size={16} /></Link></PageHero>
     <section className="ecosystem-section section-pad"><div className="container"><SectionIntro eyebrow="The SyncCommit technology ecosystem" title="Good connections" accent="make things happen." text="A practical view of the capabilities and technology foundations that support useful products." /><div className="ecosystem-grid">{pillars.map((item) => <article className="ecosystem-card" key={item.num}><span className="ecosystem-icon">{item.icon}</span><span className="ecosystem-num">{item.num}</span><h3>{item.title}</h3><p>{item.text}</p><span className="ecosystem-rule" /></article>)}</div></div></section>
     <section className="ecosystem-note container"><div className="note-icon"><Sparkles size={22} /></div><div><Eyebrow>Open by design</Eyebrow><h2>Make space for good ideas.</h2><p>We are building a connected community of people who want to make technology more useful. If you have a perspective, a capability, or an opportunity to share, we would like to hear from you.</p><Link className="text-link" to="/contact">Start a conversation <ArrowUpRight size={15} /></Link></div></section>
+    <TechnologyDirections />
     <CTA title="Good things happen when we connect." button="Let's connect" />
   </>;
 }

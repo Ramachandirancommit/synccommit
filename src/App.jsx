@@ -4,6 +4,7 @@ import Header from './components/layout/Header.jsx';
 import Footer from './components/layout/Footer.jsx';
 import LandingPage from './pages/LandingPage.jsx';
 import AboutCompanyPage from './pages/AboutCompanyPage.jsx';
+import './styles/interior.css';
 import { AboutPage, AchievementsPage, CareersPage, ContactPage, EcosystemPage, EventsPage, HomePage, JobDetailsPage, NotFoundPage, PrivacyPage, ProjectDetailsPage, ProjectsPage, ServicesPage, TeamPage, TermsPage, UpcomingProjectsPage, VisionMissionPage } from './pages/Pages.jsx';
 
 const pageTitles = {
@@ -33,12 +34,13 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
   return (
     <>
       <ScrollToTop />
       <a className="skip-link" href="#main">Skip to content</a>
       <Header />
-      <main id="main">
+      <main id="main" className={pathname !== '/' && pathname !== '/about' ? 'interior-pages' : undefined}>
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/about" element={<AboutCompanyPage />} />
